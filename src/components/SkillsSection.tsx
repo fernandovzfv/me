@@ -29,16 +29,13 @@ const SkillsSection = () => {
 
   // Lifecycle coverage instead of self-rated percentages: a check means
   // hands-on experience in that stage, a dash means it is not his stage.
-  // Stage order: Design, Fabrication, Inspection, Installation, Commissioning
+  // Stage order: Design, Fabrication, Inspection,
+  // Installation/Mechanical Completion, Commissioning
   const lifecycleStages = isEs
-    ? ['Diseño', 'Fabricación', 'Inspección', 'Instalación', 'Puesta en marcha']
-    : ['Design', 'Fabrication', 'Inspection', 'Installation', 'Commissioning'];
+    ? ['Diseño', 'Fabricación', 'Inspección', 'Instalación / Completamiento mecánico', 'Puesta en marcha']
+    : ['Design', 'Fabrication', 'Inspection', 'Installation / Mechanical Completion', 'Commissioning'];
 
   const technicalSkills = [
-    {
-      name: isEs ? 'Proyectos EPC' : 'EPC Projects',
-      stages: [true, true, true, true, true],
-    },
     {
       name: isEs ? 'Recipientes a Presión' : 'Pressure Vessels',
       stages: [true, true, true, true, false],
@@ -52,10 +49,6 @@ const SkillsSection = () => {
     {
       name: isEs ? 'Equipos Paquete' : 'Package Equipment',
       stages: [true, false, true, true, true],
-    },
-    {
-      name: isEs ? 'Completamiento Mecánico' : 'Mechanical Completion',
-      stages: [false, false, true, true, true],
     },
     {
       name: isEs ? 'Tuberías' : 'Piping',
@@ -120,7 +113,7 @@ const SkillsSection = () => {
               : 'Coverage across the project lifecycle, from design to commissioning.'}
           </p>
           <div className="overflow-x-auto rounded-xl border border-border/50 bg-card/60 shadow-sm">
-            <table className="w-full min-w-[560px] border-collapse text-sm sm:text-base">
+            <table className="w-full min-w-[640px] border-collapse text-sm sm:text-base">
               <caption className="sr-only">
                 {isEs
                   ? 'Habilidades técnicas por etapa del ciclo de vida del proyecto'
