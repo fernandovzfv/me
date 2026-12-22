@@ -74,10 +74,10 @@ const SkillsSection = () => {
     "Documentación Técnica"
   ] : otherSkills;
 
-  const languages = [
-    { name: t('english', language), level: t('fluent', language) },
-    { name: t('spanish', language), level: t('native', language) },
-  ];
+  // English on the CEFR scale: B1 achieved, B2 in progress. A standard
+  // scale plus the writing strength reads better than a "Fluent" label.
+  const cefrLevels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  const cefrAchieved = 3; // A1, A2, B1
 
   // Software logos for the logo loop - using consistent text badges
   const softwareLogos: LogoItem[] = [
@@ -181,18 +181,53 @@ const SkillsSection = () => {
 
           <div>
             <h3 className="text-2xl font-bold mb-6">{t('languages', language)}</h3>
-            <div className="space-y-4">
-              {languages.map((languageSkill) => (
-                <div
-                  key={languageSkill.name}
-                  className="flex items-center justify-between gap-4"
-                >
-                  <span className="font-medium">{languageSkill.name}</span>
-                  <span className="rounded-full bg-brand-blue/10 px-3 py-1 text-sm font-medium text-brand-blue">
-                    {languageSkill.level}
+            <div className="rounded-xl border border-border/50 bg-card/60 p-5 shadow-sm">
+              <div className="flex items-center justify-between gap-4">
+                <span className="font-medium">{t('spanish', language)}</span>
+                <span className="rounded-full bg-brand-blue/10 px-3 py-1 text-sm font-medium text-brand-blue">
+                  {t('native', language)}
+                </span>
+              </div>
+              <div className="my-4 border-t border-border/40" />
+              <div className="flex items-center justify-between gap-4">
+                <span className="font-medium">{t('english', language)}</span>
+                <span className="whitespace-nowrap rounded-full bg-brand-blue/10 px-3 py-1 text-sm font-medium text-brand-blue">
+                  {isEs ? 'B1 → B2 en curso' : 'B1 → B2 in progress'}
+                </span>
+              </div>
+              <div
+                className="mt-4 flex gap-1.5"
+                role="img"
+                aria-label={
+                  isEs
+                    ? 'Nivel de inglés B1 en la escala MCER, B2 en curso'
+                    : 'English level B1 on the CEFR scale, B2 in progress'
+                }
+              >
+                {cefrLevels.map((level, index) => (
+                  <span
+                    key={level}
+                    aria-hidden="true"
+                    className={`flex-1 rounded-md py-1.5 text-center text-[11px] font-semibold ${
+                      index < cefrAchieved
+                        ? 'bg-brand-blue text-white'
+                        : index === cefrAchieved
+                          ? 'border border-dashed border-brand-blue text-brand-blue'
+                          : 'bg-muted text-foreground/40'
+                    }`}
+                  >
+                    {level}
                   </span>
-                </div>
-              ))}
+                ))}
+              </div>
+              <div className="mt-4 flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-teal" />
+                <span className="text-sm text-foreground/70">
+                  {isEs
+                    ? 'Mi buena redacción técnica en inglés me permite desenvolverme con soltura en proyectos internacionales.'
+                    : 'Strong technical writing in English, working smoothly on international projects.'}
+                </span>
+              </div>
             </div>
           </div>
         </div>
