@@ -1,8 +1,5 @@
-
 import React from 'react';
-import { Progress } from '@/components/ui/progress';
-import { Separator } from '@/components/ui/separator';
-import { CheckCircle2 } from 'lucide-react';
+import { Check, CheckCircle2, Minus } from 'lucide-react';
 import { useLanguage } from './LanguageProvider';
 import { t } from '@/lib/translations';
 import LogoLoop, { LogoItem } from './LogoLoop';
@@ -11,12 +8,12 @@ import { useTheme } from './ThemeProvider';
 // Text-based logo badge component
 const LogoBadge = ({ name }: { name: string }) => {
   const { theme } = useTheme();
-  
+
   return (
-    <span 
+    <span
       className={`font-semibold text-base px-5 py-2.5 rounded-lg transition-all duration-300 whitespace-nowrap ${
-        theme === 'dark' 
-          ? 'bg-white/10 text-white/90 hover:bg-white/20' 
+        theme === 'dark'
+          ? 'bg-white/10 text-white/90 hover:bg-white/20'
           : 'bg-black/5 text-black/80 hover:bg-black/10'
       }`}
     >
@@ -28,14 +25,42 @@ const LogoBadge = ({ name }: { name: string }) => {
 const SkillsSection = () => {
   const { language } = useLanguage();
   const { theme } = useTheme();
-  
+  const isEs = language === 'es';
+
+  // Lifecycle coverage instead of self-rated percentages: a check means
+  // hands-on experience in that stage, a dash means it is not his stage.
+  // Stage order: Design, Fabrication, Inspection, Installation, Commissioning
+  const lifecycleStages = isEs
+    ? ['Diseño', 'Fabricación', 'Inspección', 'Instalación', 'Puesta en marcha']
+    : ['Design', 'Fabrication', 'Inspection', 'Installation', 'Commissioning'];
+
   const technicalSkills = [
-    { name: "EPC Projects", level: 90 },
-    { name: "Pressure Vessels", level: 95 },
-    { name: "Shell & Tube Heat Exchangers", level: 95 },
-    { name: "Package Equipment", level: 80 },
-    { name: "Mechanical Completion", level: 75 },
-    { name: "Piping", level: 60 },
+    {
+      name: isEs ? 'Proyectos EPC' : 'EPC Projects',
+      stages: [true, true, true, true, true],
+    },
+    {
+      name: isEs ? 'Recipientes a Presión' : 'Pressure Vessels',
+      stages: [true, true, true, true, false],
+    },
+    {
+      name: isEs
+        ? 'Intercambiadores de Tubo y Coraza'
+        : 'Shell & Tube Heat Exchangers',
+      stages: [true, true, true, true, false],
+    },
+    {
+      name: isEs ? 'Equipos Paquete' : 'Package Equipment',
+      stages: [true, false, true, true, true],
+    },
+    {
+      name: isEs ? 'Completamiento Mecánico' : 'Mechanical Completion',
+      stages: [false, false, true, true, true],
+    },
+    {
+      name: isEs ? 'Tuberías' : 'Piping',
+      stages: [true, false, true, true, false],
+    },
   ];
 
   const otherSkills = [
@@ -47,7 +72,7 @@ const SkillsSection = () => {
     "Technical Documentation"
   ];
 
-  const otherSkillsTranslated = language === 'es' ? [
+  const otherSkillsTranslated = isEs ? [
     "Resolución de Problemas",
     "Colaboración en Equipo",
     "Gestión de Proyectos",
@@ -55,6 +80,11 @@ const SkillsSection = () => {
     "Metodologías Ágiles",
     "Documentación Técnica"
   ] : otherSkills;
+
+  const languages = [
+    { name: t('english', language), level: t('fluent', language) },
+    { name: t('spanish', language), level: t('native', language) },
+  ];
 
   // Software logos for the logo loop - using consistent text badges
   const softwareLogos: LogoItem[] = [
@@ -82,22 +112,68 @@ const SkillsSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div>
-            <h3 className="text-2xl font-bold mb-6">{t('technicalSkills', language)}</h3>
-            <div className="space-y-6">
-              {technicalSkills.map((skill, index) => (
-                <div key={index}>
-                  <div className="flex justify-between mb-2">
-                    <span className="font-medium">{skill.name}</span>
-                    <span className="text-foreground/70">{skill.level}%</span>
-                  </div>
-                  <Progress value={skill.level} className="h-2" />
-                </div>
-              ))}
-            </div>
+        <div className="mb-12">
+          <h3 className="text-2xl font-bold mb-2">{t('technicalSkills', language)}</h3>
+          <p className="text-foreground/70 mb-6">
+            {isEs
+              ? 'Cobertura a lo largo del ciclo de vida del proyecto, del diseño a la puesta en marcha.'
+              : 'Coverage across the project lifecycle, from design to commissioning.'}
+          </p>
+          <div className="overflow-x-auto rounded-xl border border-border/50 bg-card/60 shadow-sm">
+            <table className="w-full min-w-[560px] border-collapse text-sm sm:text-base">
+              <caption className="sr-only">
+                {isEs
+                  ? 'Habilidades técnicas por etapa del ciclo de vida del proyecto'
+                  : 'Technical skills by project lifecycle stage'}
+              </caption>
+              <thead>
+                <tr className="bg-muted/50">
+                  <th scope="col" className="w-[28%] px-4 py-4 text-left font-semibold">
+                    <span className="sr-only">{t('technicalSkills', language)}</span>
+                  </th>
+                  {lifecycleStages.map((stage) => (
+                    <th
+                      key={stage}
+                      scope="col"
+                      className="px-2 py-4 text-center text-xs font-semibold sm:text-sm"
+                    >
+                      {stage}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {technicalSkills.map((skill) => (
+                  <tr
+                    key={skill.name}
+                    className="border-t border-border/40 transition-colors hover:bg-muted/30"
+                  >
+                    <th scope="row" className="px-4 py-4 text-left font-medium">
+                      {skill.name}
+                    </th>
+                    {skill.stages.map((covered, stageIndex) => (
+                      <td key={lifecycleStages[stageIndex]} className="px-2 py-4 text-center">
+                        {covered ? (
+                          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand-blue/15 text-brand-blue">
+                            <Check className="h-4 w-4" strokeWidth={3} aria-hidden="true" />
+                            <span className="sr-only">{isEs ? 'Sí' : 'Yes'}</span>
+                          </span>
+                        ) : (
+                          <>
+                            <Minus className="mx-auto h-4 w-4 text-foreground/25" aria-hidden="true" />
+                            <span className="sr-only">—</span>
+                          </>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+        </div>
 
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div>
             <h3 className="text-2xl font-bold mb-6">{t('otherSkills', language)}</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -108,25 +184,22 @@ const SkillsSection = () => {
                 </div>
               ))}
             </div>
+          </div>
 
-            <Separator className="my-8" />
-
+          <div>
             <h3 className="text-2xl font-bold mb-6">{t('languages', language)}</h3>
             <div className="space-y-4">
-              <div>
-                <div className="flex justify-between mb-2">
-                  <span className="font-medium">{t('english', language)}</span>
-                  <span className="text-foreground/70">{t('fluent', language)}</span>
+              {languages.map((languageSkill) => (
+                <div
+                  key={languageSkill.name}
+                  className="flex items-center justify-between gap-4"
+                >
+                  <span className="font-medium">{languageSkill.name}</span>
+                  <span className="rounded-full bg-brand-blue/10 px-3 py-1 text-sm font-medium text-brand-blue">
+                    {languageSkill.level}
+                  </span>
                 </div>
-                <Progress value={65} className="h-2" />
-              </div>
-              <div>
-                <div className="flex justify-between mb-2">
-                  <span className="font-medium">{t('spanish', language)}</span>
-                  <span className="text-foreground/70">{t('native', language)}</span>
-                </div>
-                <Progress value={100} className="h-2" />
-              </div>
+              ))}
             </div>
           </div>
         </div>
@@ -134,7 +207,7 @@ const SkillsSection = () => {
         {/* Software & Tools Logo Loop */}
         <div className="mt-16">
           <h3 className="text-2xl font-bold mb-8 text-center">
-            {language === 'es' ? 'Software y Herramientas' : 'Software & Tools'}
+            {isEs ? 'Software y Herramientas' : 'Software & Tools'}
           </h3>
           <div className="relative">
             <LogoLoop
