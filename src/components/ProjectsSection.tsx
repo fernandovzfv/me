@@ -13,7 +13,7 @@ const ProjectsSection = () => {
     {
       titleKey: "project1Title",
       descriptionKey: "project1Desc",
-      tags: ["Shel and Tube Heat Exchangers", "EPC Projects", "Pressure Vessels", "Hairpin Heat Exchangers"],
+      tags: ["Shell and Tube Heat Exchangers", "EPC Projects", "Pressure Vessels", "Hairpin Heat Exchangers"],
       clientPage: "https://hrrl.in/Hrrl/home.jsp"
     },
     {
@@ -25,7 +25,7 @@ const ProjectsSection = () => {
     {
       titleKey: "project3Title",
       descriptionKey: "project3Desc",
-      tags: ["Pressuse Vessels", "Reactors", "Package Equipment", "Mechanical Completion", "Start up"],
+      tags: ["Pressure Vessels", "Reactors", "Package Equipment", "Mechanical Completion", "Start up"],
       clientPage: "https://www.thor.com/about"
     },
     {
