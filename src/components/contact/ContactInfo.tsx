@@ -25,7 +25,7 @@ const ContactInfo = () => {
           <MapPin className="h-6 w-6 text-brand-teal" />
           <div>
             <h4 className="font-semibold">{t('location', language)}</h4>
-            <p className="text-foreground/70">Atizapan de Z., Edomex, México</p>
+            <p className="text-foreground/70">{language === 'es' ? 'México' : 'Mexico'}</p>
           </div>
         </div>
       </div>
